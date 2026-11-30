@@ -47,7 +47,7 @@
                             <th>السؤال</th>
                             <th>الجواب</th>
                             <th>عدد المرات</th>
-                            <th>النقاط</th>
+                            {{-- <th>النقاط</th> --}}
                         </tr>
                     </thead>
                     <tbody>
@@ -58,7 +58,7 @@
                                         <td>{{ $qName }}</td>
                                         <td>{{ $item['answer_text'] }}</td>
                                         <td>{{ $item['count'] }}</td>
-                                        <td>{{ $item['points'] }}</td>
+                                        {{-- <td>{{ $item['points'] }}</td> --}}
                                     </tr>
                                 @endforeach
                             @endif
