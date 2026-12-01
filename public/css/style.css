@@ -613,3 +613,59 @@ box-shadow: 0 4px 12px rgba(244, 143, 177, 0.1);
     from { transform: scale(0.8); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
 }
+
+.pink-toast-container {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        pointer-events: none;
+        width: min(92vw, 400px);
+    }
+
+    .pink-toast-card {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        background: linear-gradient(135deg, #fff5f8 0%, #ffe6ef 100%);
+        border: 1.5px solid #f8bbd0;
+        border-radius: 20px;
+        box-shadow: 0 12px 28px rgba(219, 112, 147, 0.22);
+        color: #8b2e52;
+        font-weight: 700;
+        font-size: 0.98rem;
+        opacity: 0;
+        transform: translateY(-14px) scale(0.96);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .pink-toast-card.show {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    .pink-toast-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f48fb1 0%, #ec739d 100%);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 10px rgba(244, 143, 177, 0.35);
+    }
+
+    .pink-toast-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .pink-toast-text {
+        flex: 1;
+        line-height: 1.4;
+    }
