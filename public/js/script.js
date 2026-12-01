@@ -405,42 +405,13 @@ if (!answerText) continue;
         })
         .then(res => res.json())
        .then(data => {
-    showPinkToast("تم الحفظ بنجاح");
+    alert("تم الحفظ بنجاح");
 })
         .catch(() => {
-    showPinkToast("حدث خطأ أثناء الحفظ، حاولي مرة ثانية");
+    console.error();
+    ("حدث خطأ أثناء الحفظ، حاولي مرة ثانية");
 })
 
     });
 
 });
-function showPinkToast(message = "تم الحفظ بنجاح") {
-        const container = document.getElementById("pinkToastContainer");
-        if (!container) return;
-
-        container.innerHTML = "";
-
-        const card = document.createElement("div");
-        card.className = "pink-toast-card";
-        card.innerHTML = `
-            <div class="pink-toast-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-            </div>
-            <div class="pink-toast-text">${message}</div>
-        `;
-
-        container.appendChild(card);
-
-        requestAnimationFrame(() => {
-            card.classList.add("show");
-        });
-
-        setTimeout(() => {
-            card.classList.remove("show");
-            setTimeout(() => {
-                card.remove();
-            }, 260);
-        }, 2800);
-    }
