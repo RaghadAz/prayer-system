@@ -42,6 +42,42 @@ class StudentDailyProgramController extends Controller
     {
         $answerText = trim($answerText);
 
+        if (in_array($setName, ['teacher3', 'alternate3'])) {
+            if ($answerText === 'اول الوقت') return 3;
+            if ($answerText === 'نصف الوقت') return 1;
+            if ($answerText === 'اخر الوقت') return 0;
+            if ($answerText === '4 ركعات') return 2;
+            if ($answerText === 'ركعتين') return 1;
+            if ($answerText === 'اكثر') return 4;
+            if ($answerText === ' - ') return 0;
+            if ($answerText === '3 ركعات') return 2;
+            if ($answerText === 'نصف ساعة') return 2;
+            if ($answerText === 'ربع ساعة') return 1;
+            if ($answerText === 'ساعة او اكثر') return 3;
+            if ($answerText === 'جزء') return 2;
+            if ($answerText === '10 صفحة') return 1;
+            if ($answerText === '1-2 جزء') return 3;
+            if ($answerText === 'صفحة') return 3;
+            if ($answerText === 'نص صفحة') return 1;
+            if ($answerText === 'جيد') return 3;
+            if ($answerText === 'وسط') return 1;
+            if ($answerText === 'ضعيف') return 0;
+            if ($answerText === 'تم') return 1;
+
+            if ($answerText === '200') return 3;
+            if ($answerText === '100') return 1;
+            if ($answerText === '250') return 4;
+            if ($answerText === '150-200') return 3;
+            if ($answerText === '100-150') return 2;
+            if ($answerText === '1-100') return 1;
+            if ($answerText === '5 أحاديث او اكثر') return 5;
+            if ($answerText === '2-4 أحاديث') return 2;
+            if ($answerText === '1 حديث') return 1;
+
+            if ($answerText === '0') return 0;
+        }
+
+
         if (in_array($setName, ['teacher2', 'alternate2'])) {
             if ($answerText === 'اول الوقت') return 3;
             if ($answerText === 'نصف الوقت') return 1;
