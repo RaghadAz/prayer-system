@@ -1296,7 +1296,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (Number(teacherId) == 2) {
             return toggle.checked ? 'alternate2' : 'teacher2';
         }
-         if (Number(teacherId) == 3) {
+         else {
             return toggle.checked ? 'alternate3' : 'teacher3';
         }
 
