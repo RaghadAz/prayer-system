@@ -1290,6 +1290,9 @@ document.addEventListener('DOMContentLoaded', function () {
   function getActiveSetName() {
         const teacherId = typeof currentTeacherId !== 'undefined' ? currentTeacherId : 1;
 
+        if(Number(teacherId) == 1){
+            return toggle.checked ? 'alternate' : 'default';
+        }
         if (Number(teacherId) == 2) {
             return toggle.checked ? 'alternate2' : 'teacher2';
         }
@@ -1297,8 +1300,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return toggle.checked ? 'alternate3' : 'teacher3';
         }
 
-        return toggle.checked ? 'alternate' : 'default';
-    }
+}
 
     function renderQuestions() {
         const activeSet = questionSets[getActiveSetName()];
