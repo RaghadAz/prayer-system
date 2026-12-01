@@ -414,3 +414,15 @@ if (!answerText) continue;
     });
 
 });
+(function () {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+        || window.navigator.standalone === true;
+
+    const isAppView = /Flutter|wv|Android.*Version\/[\d.]+/i.test(navigator.userAgent);
+
+    if (isStandalone || isAppView) {
+        document.querySelectorAll('#download-btn, a[href*="kh.apk"]').forEach(el => {
+            el.remove();
+        });
+    }
+})();

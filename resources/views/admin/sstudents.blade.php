@@ -1,5 +1,5 @@
-@extends('layouts.navbar2')
 @extends('layouts.app')
+@extends('layouts.navbar2')
 
 
 @section('content')
