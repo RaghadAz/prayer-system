@@ -313,7 +313,7 @@ class TeacherController extends Controller
                 't25' => 'سورة الملك',
                 't26' => 'سورة الواقعة',
             ];
-        } else if ($teacherId == 3) {
+        } else if ($teacherId == 4) {
             $questionNames = [
                 't1'  => 'صلاة الفجر',
                 't2'  => 'صلاة الظهر',
