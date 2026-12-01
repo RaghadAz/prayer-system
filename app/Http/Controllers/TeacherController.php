@@ -262,6 +262,7 @@ class TeacherController extends Controller
 
     public function showStudent($id)
     {
+        $questionNames = [];
         $student = StudentProfile::with('user')->findOrFail($id);
         $teacherId = $student->teacher_id;
         if ($teacherId == 1) {
@@ -284,7 +285,7 @@ class TeacherController extends Controller
                 'm15' => 'عمل منزلي',
                 'm16' => 'وقت النوم',
             ];
-        } else if ($teacherId == 2) {
+        } elseif ($teacherId == 2) {
             $questionNames = [
                 't1'  => 'صلاة الفجر',
                 't2'  => 'صلاة الظهر',
@@ -313,7 +314,7 @@ class TeacherController extends Controller
                 't25' => 'سورة الملك',
                 't26' => 'سورة الواقعة',
             ];
-        } else if ($teacherId == 4) {
+        } elseif ($teacherId == 4) {
             $questionNames = [
                 't1'  => 'صلاة الفجر',
                 't2'  => 'صلاة الظهر',
@@ -342,7 +343,6 @@ class TeacherController extends Controller
             ];
         }
 
-        $student = StudentProfile::with('user')->findOrFail($id);
 
         $daily = DailyProgramAnswer::where('student_id', $id)
             ->where('date', now()->toDateString())
