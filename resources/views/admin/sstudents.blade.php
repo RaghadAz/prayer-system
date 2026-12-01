@@ -1,4 +1,4 @@
-@extends('layouts.snavbar')
+@extends('layouts.navbar2')
 @extends('layouts.app')
 
 
