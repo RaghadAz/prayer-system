@@ -46,7 +46,7 @@
             }
         })();
     </script>
-
+    @extends('layouts.pink-alert')
 </body>
 
 </html>

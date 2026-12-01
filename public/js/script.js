@@ -405,12 +405,11 @@ if (!answerText) continue;
         })
         .then(res => res.json())
        .then(data => {
-    alert("تم الحفظ بنجاح");
+    pinkAlert("تم الحفظ بنجاح", "تم");
 })
-        .catch(() => {
-    console.error();
-    ("حدث خطأ أثناء الحفظ، حاولي مرة ثانية");
-})
+      .catch(() => {
+    pinkAlert("حدث خطأ أثناء الحفظ، حاول مرة ثانية", "تنبيه");
+});
 
     });
 
