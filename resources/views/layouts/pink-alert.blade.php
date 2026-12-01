@@ -103,7 +103,7 @@
         </div>
         <h3 id="pinkAlertTitle" class="pink-modal-title">رائع</h3>
         <p id="pinkAlertMessage" class="pink-modal-message">تم الحفظ بنجاح</p>
-        <button type="button" id="pinkAlertOkBtn" class="pink-modal-btn">تمام</button>
+        <button type="button" id="pinkAlertOkBtn" class="pink-modal-btn">تم</button>
     </div>
 </div>
 
