@@ -1290,8 +1290,11 @@ document.addEventListener('DOMContentLoaded', function () {
   function getActiveSetName() {
         const teacherId = typeof currentTeacherId !== 'undefined' ? currentTeacherId : 1;
 
-        if (Number(teacherId) !== 1) {
+        if (Number(teacherId) == 2) {
             return toggle.checked ? 'alternate2' : 'teacher2';
+        }
+         if (Number(teacherId) == 3) {
+            return toggle.checked ? 'alternate3' : 'teacher3';
         }
 
         return toggle.checked ? 'alternate' : 'default';
