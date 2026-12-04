@@ -193,7 +193,7 @@ class AdminController extends Controller
     }
 
     public function Top()
-    {
+    {try{
         $startOfMonth = now()->startOfMonth()->toDateString();
         $endOfMonth   = now()->endOfMonth()->toDateString();
 
@@ -220,8 +220,12 @@ class AdminController extends Controller
                 $teacher->topStudents = $topThree;
                 return $teacher;
             });
-        return view('admin.top3', compact('teachersTopStudents'));
-    }
+            return view('admin.top3', compact('teachersTopStudents'));
+   }
+   catch (\Throwable $e) {
+    dd($e->getMessage(), $e->getFile(), $e->getLine());
+}
+   }
 
     public function showTeacher($id)
     {
