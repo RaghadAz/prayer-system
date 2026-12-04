@@ -51,9 +51,10 @@ class StudentDailyProgramController extends Controller
             if ($answerText === 'اكثر') return 4;
             if ($answerText === ' - ') return 0;
             if ($answerText === '3 ركعات') return 2;
-            if ($answerText === 'نصف ساعة') return 2;
             if ($answerText === 'ربع ساعة') return 1;
-            if ($answerText === 'ساعة او اكثر') return 3;
+            if ($answerText === 'نصف ساعة') return 2;
+            if ($answerText === 'نص-1 ساعة') return 4;
+            if ($answerText === 'ساعة او اكثر') return 5;
             if ($answerText === 'جزء') return 2;
             if ($answerText === '10 صفحة') return 1;
             if ($answerText === '1-2 جزء') return 3;
