@@ -1,15 +1,15 @@
 <div class="dashboard-box">
     <h3 class="text-center mb-4">🏆 أفضل 3 طالبات هذا الأسبوع</h3>
     <div class="row justify-content-center">
-        @forelse($topThree as $index => $student)
+        @forelse($topThree as $index => $record)
             <div class="d-flex justify-content-between align-items-center mb-2">
 
                 <span>
                     <strong>#{{ $index + 1 }}</strong>
-                    {{ optional($student->user)->name ?? 'طالبة' }}
+                    {{ optional($record->user)->name ?? 'طالبة' }}
                 </span>
                 <span class="badge rounded-pill px-3 py-2 text-white" style="background-color: #e83e8c;">
-                    {{ $student->weekly_points}} نقطة
+                    {{ $record->weekly_points}} نقطة
                 </span>
             </div>
         @empty
