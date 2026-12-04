@@ -220,6 +220,7 @@ class AdminController extends Controller
                 $teacher->topStudents = $topThree;
                 return $teacher;
             });
+        return view('admin.top3', compact('teachersTopStudents'));
     }
 
     public function showTeacher($id)

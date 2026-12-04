@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@extends('layouts.navbar2')
+@extends('layouts.snavbar')
 
 @section('content')
     <div class="container mt-4" dir="rtl">
@@ -12,7 +12,6 @@
             </div>
         @endif
 
-        {{-- مربع البحث بين الأسماء --}}
         <div class="mb-3 mx-auto" style="max-width: 440px;">
             <input type="text" id="studentSearchInput" class="form-control text-center"
                 placeholder="ابحثي عن اسم الطالبة..."
