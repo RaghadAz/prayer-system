@@ -147,11 +147,24 @@ class AdminController extends Controller
             ->groupBy('student_id')
             ->pluck('total_points', 'student_id');
 
-        $students->each(function ($student) use ($monthlyPointsByStudent) {
-            $points = (int) ($monthlyPointsByStudent[$student->id] ?? 0);
-            $student->monthlyPoints = $points;
-            $student->weeklyPoints  = $points;
-        });
+        // $students->each(function ($student) use ($monthlyPointsByStudent) {
+        //     $points = (int) ($monthlyPointsByStudent[$student->id] ?? 0);
+        //     $student->monthlyPoints = $points;
+        //     $student->weeklyPoints  = $points;
+        // });
+        $students = $students->sort(function ($a, $b) {
+            $pointsA = (int) ($a->weeklyPoints ?? 0);
+            $pointsB = (int) ($b->weeklyPoints ?? 0);
+
+            if ($pointsA !== $pointsB) {
+                return $pointsB <=> $pointsA;
+            }
+
+            $nameA = $a->user->name ?? '';
+            $nameB = $b->user->name ?? '';
+
+            return strcmp($nameA, $nameB);
+        })->values();
 
         return view('admin.students', compact('students', 'startOfMonth', 'endOfMonth'));
     }
