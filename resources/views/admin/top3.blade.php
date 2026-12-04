@@ -48,7 +48,8 @@
                                                 <td>{{ $index + 1 }}</td>
                                                 <td>{{ $studentName }}</td>
                                                 <td>
-                                                    <span class="badge bg-primary rounded-pill">
+                                                    <span class="badge rounded-pill px-3 py-2 text-white"
+                                                        style="background-color: #e83e8c;">
                                                         {{ $points }} نقطة
                                                     </span>
                                                 </td>
