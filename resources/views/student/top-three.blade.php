@@ -9,10 +9,9 @@
                     {{ optional($student->user)->name ?? 'طالبة' }}
                 </span>
                 <span class="badge rounded-pill px-3 py-2 text-white" style="background-color: #e83e8c;">
-                    {{ $student->weekly_points ?? 0 }} نقطة
+                    {{ $student->weekly_points}} نقطة
                 </span>
             </div>
-
         @empty
             <p class="text-muted mb-0">لا توجد نقاط مسجلة هذا الأسبوع حتى الآن.</p>
         @endforelse
