@@ -159,6 +159,9 @@ class StudentController extends Controller
                 $student->weekly_points = $student->weekly_points ?? 0;
                 return $student;
             })
+            ->filter(function ($student) {
+                return $student->weekly_points > 0;
+            })
             ->sortByDesc('weekly_points')
             ->values()
             ->take(3);

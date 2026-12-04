@@ -60,7 +60,7 @@
 
         <div class="dashboard-box">
             <h4>📊 ترتيبك بين الطالبات</h4>
-            <h3 class="text-center">{{ $ranking }}</h3>
+            <h3 class="text-center">{{ $ranking??0 }}</h3>
         </div>
 
 
