@@ -145,7 +145,7 @@ class TeacherController extends Controller
             ->sum('points');
 
         $weekStart = now()->startOfWeek(Carbon::SATURDAY);
-        $weekEnd   = now()->endOfWeek(Carbon::SATURDAY);
+        $weekEnd   = now()->endOfWeek(Carbon::SUNDAY);
         $startOfMonth = Carbon::now()->startOfMonth();
         $endOfMonth = Carbon::now()->endOfMonth();
 
@@ -229,8 +229,8 @@ class TeacherController extends Controller
         if (!$teacher) {
             return redirect('/login');
         }
-        $weekStart = now()->startOfWeek(\Carbon\Carbon::SATURDAY)->toDateString();
-        $weekEnd   = now()->endOfWeek(\Carbon\Carbon::SATURDAY)->toDateString();
+        $weekStart = now()->subDays(7)->toDateString();
+        $weekEnd   = now()->toDateString();
         $students = $teacher->students()
             ->with('user')
             ->withSum(['prayerRecords as weekPoints' => function ($query) use ($weekStart, $weekEnd) {
