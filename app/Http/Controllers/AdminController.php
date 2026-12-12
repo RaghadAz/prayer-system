@@ -135,8 +135,8 @@ class AdminController extends Controller
 
     public function listStudents()
     {
-        $startOfMonth = now()->startOfMonth()->toDateString();
-        $endOfMonth   = now()->endOfMonth()->toDateString();
+        $startOfMonth = now()->subDays(30)->toDateString();
+        $endOfMonth   = now()->toDateString();
 
         $students = StudentProfile::with('user', 'teacher.user')->get();
         $studentsIds = $students->pluck('id');
@@ -171,8 +171,8 @@ class AdminController extends Controller
 
     public function adminSstudents()
     {
-        $startOfMonth = now()->startOfMonth()->toDateString();
-        $endOfMonth   = now()->endOfMonth()->toDateString();
+        $startOfMonth = now()->subDays(30)->toDateString();
+        $endOfMonth   = now()->toDateString();
 
         $students = StudentProfile::with('user', 'teacher.user')->get();
         $studentsIds = $students->pluck('id');
@@ -183,49 +183,58 @@ class AdminController extends Controller
             ->groupBy('student_id')
             ->pluck('total_points', 'student_id');
 
-        $students->each(function ($student) use ($monthlyPointsByStudent) {
-            $points = (int) ($monthlyPointsByStudent[$student->id] ?? 0);
-            $student->monthlyPoints = $points;
-            $student->weeklyPoints  = $points;
-        });
+        $students = $students
+            ->map(function ($student) use ($monthlyPointsByStudent) {
+                $points = (int) ($monthlyPointsByStudent[$student->id] ?? 0);
+                $student->monthlyPoints = $points;
+                $student->weeklyPoints  = $points;
+                $student->hasPoints     = $points > 0 ? 0 : 1; // 0 يعني لها نقاط فتظهر أولاً
+                return $student;
+            })
+            ->sortBy([
+                ['hasPoints', 'asc'],
+                ['monthlyPoints', 'desc'],
+                ['teacher_id', 'asc'],
+                [fn($a, $b) => strcmp($a->user->name ?? '', $b->user->name ?? ''), 'asc'],
+            ])
+            ->values();
 
         return view('admin.sstudents', compact('students', 'startOfMonth', 'endOfMonth'));
     }
-
     public function Top()
-    {try{
-        $startOfMonth = now()->startOfMonth()->toDateString();
-        $endOfMonth   = now()->endOfMonth()->toDateString();
+    {
+        try {
+            $startOfMonth = now()->startOfMonth()->toDateString();
+            $endOfMonth   = now()->endOfMonth()->toDateString();
 
-        $monthlyPointsByStudent = DailyProgramAnswer::whereBetween('date', [$startOfMonth, $endOfMonth])
-            ->selectRaw('student_id, SUM(points) as total_points')
-            ->groupBy('student_id')
-            ->pluck('total_points', 'student_id');
+            $monthlyPointsByStudent = DailyProgramAnswer::whereBetween('date', [$startOfMonth, $endOfMonth])
+                ->selectRaw('student_id, SUM(points) as total_points')
+                ->groupBy('student_id')
+                ->pluck('total_points', 'student_id');
 
-        $teachersTopStudents = TeacherProfile::with(['user', 'students.user'])
-            ->get()
-            ->map(function ($teacher) use ($monthlyPointsByStudent) {
-                $topThree = $teacher->students
-                    ->map(function ($student) use ($monthlyPointsByStudent) {
-                        $student->total_points = (int) ($monthlyPointsByStudent[$student->id] ?? 0);
-                        return $student;
-                    })
-                    ->filter(function ($student) {
-                        return $student->total_points > 0;
-                    })
-                    ->sortByDesc('total_points')
-                    ->take(3)
-                    ->values();
+            $teachersTopStudents = TeacherProfile::with(['user', 'students.user'])
+                ->get()
+                ->map(function ($teacher) use ($monthlyPointsByStudent) {
+                    $topThree = $teacher->students
+                        ->map(function ($student) use ($monthlyPointsByStudent) {
+                            $student->total_points = (int) ($monthlyPointsByStudent[$student->id] ?? 0);
+                            return $student;
+                        })
+                        ->filter(function ($student) {
+                            return $student->total_points > 0;
+                        })
+                        ->sortByDesc('total_points')
+                        ->take(3)
+                        ->values();
 
-                $teacher->topStudents = $topThree;
-                return $teacher;
-            });
+                    $teacher->topStudents = $topThree;
+                    return $teacher;
+                });
             return view('admin.top3', compact('teachersTopStudents'));
-   }
-   catch (\Throwable $e) {
-    dd($e->getMessage(), $e->getFile(), $e->getLine());
-}
-   }
+        } catch (\Throwable $e) {
+            dd($e->getMessage(), $e->getFile(), $e->getLine());
+        }
+    }
 
     public function showTeacher($id)
     {

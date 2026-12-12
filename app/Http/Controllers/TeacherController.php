@@ -144,8 +144,8 @@ class TeacherController extends Controller
             ->whereDate('date', now())
             ->sum('points');
 
-        $weekStart = now()->startOfWeek(Carbon::SATURDAY);
-        $weekEnd   = now()->endOfWeek(Carbon::SUNDAY);
+        $weekStart = now()->subDays(7)->toDateString();;
+        $weekEnd   = now()->toDateString();
         $startOfMonth = Carbon::now()->startOfMonth();
         $endOfMonth = Carbon::now()->endOfMonth();
 
