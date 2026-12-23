@@ -184,20 +184,20 @@ class AdminController extends Controller
             ->pluck('total_points', 'student_id');
 
         $students = $students
-    ->map(function ($student) use ($monthlyPointsByStudent) {
-        $points = (int) ($monthlyPointsByStudent[$student->id] ?? 0);
-        $student->monthlyPoints = $points;
-        $student->weeklyPoints  = $points;
-        $student->hasPoints     = $points > 0 ? 0 : 1;
-        return $student;
-    })
-    ->sortBy([
-        ['teacher_id', 'asc'],       // يجمع طالبات كل أنسة لحالها
-        ['hasPoints', 'asc'],        // يلي إلها نقاط أولاً عند نفس الأنسة
-        ['monthlyPoints', 'desc'],   // الأعلى نقاطاً أولاً عند نفس الأنسة
-        [fn($a, $b) => strcmp($a->user->name ?? '', $b->user->name ?? ''), 'asc'],
-    ])
-    ->values();
+            ->map(function ($student) use ($monthlyPointsByStudent) {
+                $points = (int) ($monthlyPointsByStudent[$student->id] ?? 0);
+                $student->monthlyPoints = $points;
+                $student->weeklyPoints  = $points;
+                $student->hasPoints     = $points > 0 ? 0 : 1;
+                return $student;
+            })
+            ->sortBy([
+                ['teacher_id', 'asc'],
+                ['hasPoints', 'asc'],
+                ['monthlyPoints', 'desc'],
+                [fn($a, $b) => strcmp($a->user->name ?? '', $b->user->name ?? ''), 'asc'],
+            ])
+            ->values();
 
         return view('admin.sstudents', compact('students', 'startOfMonth', 'endOfMonth'));
     }
@@ -354,8 +354,8 @@ class AdminController extends Controller
 
         $today = now()->toDateString();
         $weekStart = now()->subDays(6)->toDateString();
-        $startOfMonth = now()->startOfMonth()->toDateString();
-        $endOfMonth   = now()->endOfMonth()->toDateString();
+        $startOfMonth = now()->subDays(30)->toDateString();
+        $endOfMonth   = now()->toDateString();
 
         $records = DailyProgramAnswer::where('student_id', $id)
             ->orderByDesc('date')
