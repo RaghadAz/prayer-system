@@ -107,6 +107,8 @@ class StudentDailyProgramController extends Controller
             if ($answerText === 'ساعة 2') return 3;
             if ($answerText === 'ساعة') return 2;
             if ($answerText === 'نصف ساعة') return 1;
+            if ($answerText === 'تم ارسال رسالة لطيفة') return 5;
+
 
 
             if ($answerText === '200') return 3;
