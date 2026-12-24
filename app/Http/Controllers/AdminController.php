@@ -293,6 +293,7 @@ class AdminController extends Controller
                 'm14' => 'ساعات الدراسة',
                 'm15' => 'عمل منزلي',
                 'm16' => 'وقت النوم',
+                'm17' => 'تم ارسال رسالة لطيفة',
             ];
         } else if ($teacherId == 2) {
             $questionNames = [
