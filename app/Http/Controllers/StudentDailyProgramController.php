@@ -61,6 +61,7 @@ class StudentDailyProgramController extends Controller
             if ($answerText === 'جزء') return 2;
             if ($answerText === '10 صفحة') return 1;
             if ($answerText === '1-2 جزء') return 3;
+            if ($answerText === 'اكثر') return 4;
             if ($answerText === 'صفحة') return 3;
             if ($answerText === 'نص صفحة') return 1;
             if ($answerText === 'جيد') return 3;
