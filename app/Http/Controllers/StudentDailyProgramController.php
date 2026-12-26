@@ -46,9 +46,12 @@ class StudentDailyProgramController extends Controller
             if ($answerText === 'اول الوقت') return 3;
             if ($answerText === 'نصف الوقت') return 1;
             if ($answerText === 'اخر الوقت') return 0;
+            if ($answerText === ' 6-2 ') return 1;
+            if ($answerText === '8-14') return 2;
+            if ($answerText === '18') return 4;
             if ($answerText === '4 ركعات') return 2;
             if ($answerText === 'ركعتين') return 1;
-            if ($answerText === 'اكثر') return 4;
+            if ($answerText === '6ركعات او اكثر') return 4;
             if ($answerText === ' - ') return 0;
             if ($answerText === '3 ركعات') return 2;
             if ($answerText === 'ربع ساعة') return 1;
@@ -64,6 +67,9 @@ class StudentDailyProgramController extends Controller
             if ($answerText === 'وسط') return 1;
             if ($answerText === 'ضعيف') return 0;
             if ($answerText === 'تم') return 1;
+            if ($answerText ===  ' اقل من 2000 ') return 1;
+            if ($answerText === '2500') return 3;
+            if ($answerText === ' اكثر من 2500 ') return 4;
 
             if ($answerText === '200') return 3;
             if ($answerText === '100') return 1;
